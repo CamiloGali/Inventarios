@@ -51,13 +51,23 @@
                 </div>
             </div>
 
-            <!-- Indicadores de estado y Acceso al Manual -->
+            <!-- Indicadores de estado y Corte Anual -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <div
                     class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200/80 text-xs font-semibold text-slate-600">
                     <span class="text-slate-400">Total en catálogo:</span>
                     <span id="contadorProductos" class="text-blue-600 font-bold">Cargando...</span>
                 </div>
+                <button type="button" id="btnAbrirCorteAnual" title="Realizar corte anual y generar nuevo archivo de control"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-xs font-bold text-amber-800 transition-all cursor-pointer active:scale-95 shadow-2xs">
+                    <svg class="h-3.5 w-3.5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span class="hidden md:inline">Corte Anual</span>
+                    <span id="badgeAnioActivo"
+                        class="px-1.5 py-0.5 rounded-full bg-amber-200/70 text-[10px] font-extrabold text-amber-900">2026</span>
+                </button>
                 <div
                     class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700">
                     <span class="relative flex h-2 w-2">
@@ -672,7 +682,218 @@
         </div>
     </div>
 
+    <!-- ==========================================
+         MODAL DE CORTE ANUAL Y NUEVO EXCEL
+         ========================================== -->
+    <div id="modalCorteAnual"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 transition-all duration-300 opacity-0"
+        aria-modal="true" role="dialog" aria-labelledby="tituloModalCorte">
+        <div id="modalCorteAnualCard"
+            class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl transition-all duration-300 transform scale-95 border border-slate-100">
+            <!-- Botón cerrar (X) -->
+            <button type="button" id="btnCerrarCorteX"
+                class="absolute right-4 top-4 text-slate-400 hover:text-slate-600 rounded-lg p-1.5 transition-colors cursor-pointer border-0 bg-transparent hover:bg-slate-100">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Encabezado del Modal -->
+            <div class="flex items-center gap-3 pb-4 mb-4 border-b border-slate-100 pr-8">
+                <div class="h-11 w-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 id="tituloModalCorte" class="text-lg font-bold text-slate-900 leading-tight">Corte Anual de
+                        Inventario</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Duplica el control para el siguiente año y resguarda el
+                        actual</p>
+                </div>
+            </div>
+
+            <!-- Estado del Archivo Actual -->
+            <div id="corteInfoActual" class="mb-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Archivo activo
+                            actual</span>
+                        <p id="corteArchivoActual" class="text-sm font-bold text-slate-800 truncate">Cargando información...
+                        </p>
+                    </div>
+                    <div id="corteLinksActuales" class="hidden flex items-center gap-1.5 shrink-0">
+                        <a id="linkArchivoActualSheet" href="#" target="_blank" rel="noopener noreferrer"
+                            class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 transition-colors">
+                            Abrir
+                        </a>
+                        <a id="linkArchivoActualXlsx" href="#" target="_blank" rel="noopener noreferrer"
+                            class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-[11px] font-semibold text-white transition-colors">
+                            .xlsx
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div class="bg-white rounded-lg p-2 border border-slate-200/60 text-center">
+                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Productos</span>
+                        <span id="corteStatProductos" class="text-sm font-extrabold text-slate-800">--</span>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 border border-slate-200/60 text-center">
+                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Salidas</span>
+                        <span id="corteStatSalidas" class="text-sm font-extrabold text-blue-600">--</span>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 border border-slate-200/60 text-center">
+                        <span class="block text-[10px] font-semibold text-slate-400 uppercase">Entradas</span>
+                        <span id="corteStatEntradas" class="text-sm font-extrabold text-emerald-600">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aviso si el Apps Script aún no está actualizado -->
+            <div id="corteAvisoBackend"
+                class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 leading-relaxed">
+                <strong>Atención:</strong> El servidor de Google Apps Script conectado todavía no tiene la versión de
+                Corte Anual. Pega el código actualizado de <code>google_apps_script.js</code> en Apps Script y publica una
+                nueva versión de la Web App.
+            </div>
+
+            <!-- VISTA 1: FORMULARIO DE CONFIGURACIÓN DEL CORTE -->
+            <div id="corteSeccionForm" class="space-y-4">
+                <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-blue-800 leading-relaxed">
+                    El archivo actual <strong>no se borra ni se modifica</strong>: quedará intacto en tu Google Drive como
+                    respaldo histórico y esta aplicación cambiará automáticamente al nuevo archivo.
+                </div>
+
+                <!-- Nuevo año y nombre -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-4">
+                        <label for="corteAnioNuevo"
+                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Nuevo Año *</label>
+                        <input type="number" id="corteAnioNuevo" min="2020" max="2100" value="2027"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm font-bold focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-8">
+                        <label for="corteNombreArchivo"
+                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Nombre del Nuevo
+                            Archivo *</label>
+                        <input type="text" id="corteNombreArchivo" placeholder="Control de Inventarios ESTi 2027"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm font-medium focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Opciones del corte -->
+                <div class="space-y-2 p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70">
+                    <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Opciones para el
+                        nuevo archivo</span>
+                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="corteConservarSaldo" checked
+                            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+                        <span><strong>Traspasar saldo final</strong> como piezas iniciales del nuevo año (respeta fórmulas)</span>
+                    </label>
+                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="corteReiniciarEntradas" checked
+                            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+                        <span><strong>Reiniciar Entradas (Col. E)</strong> en 0 para empezar el conteo anual</span>
+                    </label>
+                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="corteLimpiarMovimientos" checked
+                            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+                        <span><strong>Limpiar hojas Salidas y ENTRADAS</strong> (conserva encabezados, formatos y fórmulas)</span>
+                    </label>
+                    <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="corteCopiarPermisos" checked
+                            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+                        <span><strong>Compartir con las mismas personas</strong> (copia editores, lectores y permiso de enlace)</span>
+                    </label>
+                </div>
+
+                <!-- Confirmación anti-errores -->
+                <div>
+                    <label for="corteInputConfirmacion"
+                        class="block text-xs font-bold text-slate-600 mb-1.5">
+                        Para confirmar, escribe <code id="corteFraseRequerida"
+                            class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-mono font-bold">CORTE 2027</code>:
+                    </label>
+                    <input type="text" id="corteInputConfirmacion" placeholder="Escribe la frase de confirmación..."
+                        autocomplete="off"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm font-mono font-semibold uppercase focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 focus:outline-none">
+                </div>
+
+                <!-- Mensaje de error del corte -->
+                <div id="corteMensajeError"
+                    class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700 text-center">
+                </div>
+
+                <!-- Botones -->
+                <div class="flex gap-3 pt-1">
+                    <button type="button" id="btnCancelarCorte"
+                        class="w-2/5 py-2.5 px-4 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all cursor-pointer border-0 active:scale-95">
+                        Cancelar
+                    </button>
+                    <button type="button" id="btnEjecutarCorte" disabled
+                        class="w-3/5 py-2.5 px-4 text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 disabled:opacity-45 disabled:cursor-not-allowed rounded-xl shadow-md shadow-amber-500/25 transition-all cursor-pointer border-0 flex items-center justify-center gap-2 active:scale-95">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+                        </svg>
+                        <span>Generar Nuevo Control</span>
+                    </button>
+                </div>
+
+                <!-- Último corte histórico (si existe) -->
+                <div id="corteUltimoRegistro"
+                    class="hidden pt-3 mt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                    <span id="corteUltimoTexto" class="truncate"></span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a id="linkUltimoRespaldoXlsx" href="#" target="_blank" rel="noopener noreferrer"
+                            class="font-bold text-emerald-700 hover:underline">Descargar .xlsx</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 2: RESULTADO EXITOSO DEL CORTE -->
+            <div id="corteSeccionExito" class="hidden space-y-4 text-center">
+                <div
+                    class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 ring-8 ring-emerald-50">
+                    <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="text-base font-bold text-slate-900">¡Corte Anual Completado!</h4>
+                    <p id="corteExitoMensaje" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+                </div>
+
+                <div id="corteExitoResumen"
+                    class="grid grid-cols-2 gap-2 text-left bg-slate-50 p-3 rounded-xl border border-slate-200/70 text-xs">
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <a id="linkNuevoArchivoSheet" href="#" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                        <span>Abrir Nuevo Archivo (Google Sheets)</span>
+                    </a>
+                    <a id="linkRespaldoXlsx" href="#" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                        <span>Descargar Respaldo del Año Cerrado (Excel .xlsx)</span>
+                    </a>
+                    <a id="linkRespaldoSheet" href="#" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <span>Ver Respaldo Histórico en Google Sheets</span>
+                    </a>
+                </div>
+
+                <button type="button" id="btnFinalizarCorte"
+                    class="w-full py-2.5 px-4 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl transition-all cursor-pointer active:scale-95">
+                    Listo, continuar trabajando
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Script de la aplicación -->
-    <script src="app.js?v=2.2"></script>
+    <script src="app.js?v=2.4"></script>
 </body>
 </html>
