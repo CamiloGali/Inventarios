@@ -64,6 +64,7 @@
             body {
                 background: none;
             }
+
             .page {
                 margin: 0;
                 padding: 0;
@@ -73,10 +74,12 @@
                 page-break-after: always;
                 break-after: page;
             }
+
             .page:last-child {
                 page-break-after: avoid;
                 break-after: avoid;
             }
+
             .no-print {
                 display: none !important;
             }
@@ -415,11 +418,30 @@
             text-transform: uppercase;
         }
 
-        .badge-blue { background: #dbeafe; color: #1e40af; }
-        .badge-green { background: #d1fae5; color: #065f46; }
-        .badge-amber { background: #fef3c7; color: #92400e; }
-        .badge-red { background: #fee2e2; color: #991b1b; }
-        .badge-mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 10px; }
+        .badge-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-green {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-amber {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-mono {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 10px;
+        }
 
         /* HEADER & FOOTER DE PÁGINA INTERNA */
         .page-header {
@@ -479,7 +501,8 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        code, .code-pill {
+        code,
+        .code-pill {
             font-family: 'JetBrains Mono', monospace;
             background: var(--slate-100);
             color: #be185d;
@@ -496,7 +519,7 @@
             border-radius: 12px;
             padding: 12px;
             margin: 10px 0;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         }
 
         .ui-mockup-header {
@@ -523,36 +546,46 @@
         <div>
             <div class="cover-header">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <div style="width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #4f46e5); display: flex; align-items: center; justify-content: center; color: white;">
+                    <div
+                        style="width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #4f46e5); display: flex; align-items: center; justify-content: center; color: white;">
                         <svg style="width: 20px; height: 20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                         </svg>
                     </div>
                     <div>
-                        <div style="font-weight: 800; font-size: 14px; letter-spacing: -0.3px; color: var(--slate-900);">CONTROL DE INVENTARIOS ESTI</div>
-                        <div style="font-size: 11px; color: var(--slate-600);">Gestión Digital de Catálogo, Entradas y Salidas</div>
+                        <div
+                            style="font-weight: 800; font-size: 14px; letter-spacing: -0.3px; color: var(--slate-900);">
+                            CONTROL DE INVENTARIOS ESTI</div>
+                        <div style="font-size: 11px; color: var(--slate-600);">Gestión Digital de Catálogo, Entradas y
+                            Salidas</div>
                     </div>
                 </div>
                 <div class="cover-badge">
-                    <span>Versión 2.1 Oficial</span>
+                    <span>Versión 2.2 Oficial</span>
                 </div>
             </div>
 
             <div class="cover-body">
-                <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 8px;">
+                <div
+                    style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 8px;">
                     DOCUMENTACIÓN TÉCNICA Y OPERATIVA
                 </div>
                 <h1 class="cover-title">
                     Manual de Usuario <span>Integral</span>
                 </h1>
                 <p class="cover-subtitle">
-                    Guía completa de operación, administración de catálogo, control de flujos de almacén y sincronización en la nube para la plataforma institucional ESTi.
+                    Guía completa de operación, administración de catálogo, control de flujos de almacén, cortes
+                    anuales automatizados y sincronización en la nube para la plataforma institucional ESTi.
                 </p>
 
                 <div class="cover-hero-card">
                     <h3>Propósito del Sistema</h3>
                     <p>
-                        Esta solución web progresiva (PWA) permite gestionar de forma ágil, exacta y segura los movimientos de almacén, suministros e insumos institucionales. Conectada de manera bidireccional y en tiempo real a Google Sheets mediante microservicios en Google Apps Script, elimina pérdidas de información y facilita la trazabilidad inmediata de cada artículo.
+                        Esta solución web progresiva (PWA) permite gestionar de forma ágil, exacta y segura los
+                        movimientos de almacén, suministros e insumos institucionales. Conectada de manera bidireccional
+                        y en tiempo real a Google Sheets mediante microservicios en Google Apps Script, elimina pérdidas
+                        de información y facilita la trazabilidad inmediata de cada artículo.
                     </p>
                 </div>
 
@@ -571,7 +604,7 @@
                     </div>
                     <div class="meta-item">
                         <span class="meta-label">Vigencia y Actualización</span>
-                        <span class="meta-value">Año 2026 • Versión 2.1 Estable</span>
+                        <span class="meta-value">Año 2026 • Versión 2.2 Estable</span>
                     </div>
                 </div>
             </div>
@@ -629,14 +662,19 @@
                 <span class="toc-page">Pág. 8</span>
             </li>
             <li class="toc-item">
-                <span class="toc-title">7. Arquitectura Técnica y Conexión con Google Sheets</span>
+                <span class="toc-title">7. Módulo de Corte Anual y Generación de Nuevo Archivo</span>
                 <span class="toc-dots"></span>
                 <span class="toc-page">Pág. 9</span>
             </li>
             <li class="toc-item">
-                <span class="toc-title">8. Preguntas Frecuentes, Errores Comunes y Soporte</span>
+                <span class="toc-title">8. Arquitectura Técnica y Conexión con Google Sheets</span>
                 <span class="toc-dots"></span>
                 <span class="toc-page">Pág. 10</span>
+            </li>
+            <li class="toc-item">
+                <span class="toc-title">9. Preguntas Frecuentes, Errores Comunes y Soporte</span>
+                <span class="toc-dots"></span>
+                <span class="toc-page">Pág. 11</span>
             </li>
         </ul>
 
@@ -645,7 +683,9 @@
             Resumen Ejecutivo del Sistema
         </h2>
         <p>
-            El <strong>Gestor de Inventarios ESTi</strong> ha sido diseñado para sustituir registros manuales en papel o manipulaciones directas sobre hojas de cálculo, proporcionando una interfaz moderna, responsiva, amigable y protegida contra errores de captura.
+            El <strong>Gestor de Inventarios ESTi</strong> ha sido diseñado para sustituir registros manuales en papel o
+            manipulaciones directas sobre hojas de cálculo, proporcionando una interfaz moderna, responsiva, amigable y
+            protegida contra errores de captura.
         </p>
 
         <div class="card-grid-2">
@@ -654,7 +694,9 @@
                     <span style="color: var(--primary);">⚡</span> Conexión en la Nube en Tiempo Real
                 </h4>
                 <p>
-                    Toda acción realizada en el sistema (entradas, salidas, altas, ediciones o bajas) se sincroniza directamente con el libro maestro en Google Sheets sin necesidad de guardar archivos locales ni recargar la página.
+                    Toda acción realizada en el sistema (entradas, salidas, altas, ediciones o bajas) se sincroniza
+                    directamente con el libro maestro en Google Sheets sin necesidad de guardar archivos locales ni
+                    recargar la página.
                 </p>
             </div>
             <div class="feature-card">
@@ -662,7 +704,8 @@
                     <span style="color: var(--success);">🛡️</span> Cero Errores de Código
                 </h4>
                 <p>
-                    Gracias al sistema de autocompletado reactivo, los códigos de producto (formato institucional ESTi) se asignan de modo automático y bloqueado para impedir discrepancias tipográficas.
+                    Gracias al sistema de autocompletado reactivo, los códigos de producto (formato institucional ESTi)
+                    se asignan de modo automático y bloqueado para impedir discrepancias tipográficas.
                 </p>
             </div>
             <div class="feature-card">
@@ -670,7 +713,9 @@
                     <span style="color: #6366f1;">👥</span> Separación por Tipo de Personal
                 </h4>
                 <p>
-                    Permite clasificar con un solo clic si el material es entregado a personal de <strong>Intendencia</strong> (lista rápida) o a personal docente y administrativo de <strong>Tiempos Completos</strong> (con buscador interactivo).
+                    Permite clasificar con un solo clic si el material es entregado a personal de
+                    <strong>Intendencia</strong> (lista rápida) o a personal docente y administrativo de <strong>Tiempos
+                        Completos</strong> (con buscador interactivo).
                 </p>
             </div>
             <div class="feature-card">
@@ -678,23 +723,27 @@
                     <span style="color: #0284c7;">📱</span> Compatibilidad PWA (App Móvil / PC)
                 </h4>
                 <p>
-                    Implementa Service Worker y Web Manifest, lo que permite instalar la aplicación directamente en la pantalla de inicio de teléfonos celulares, tablets o en el escritorio de Windows.
+                    Implementa Service Worker y Web Manifest, lo que permite instalar la aplicación directamente en la
+                    pantalla de inicio de teléfonos celulares, tablets o en el escritorio de Windows.
                 </p>
             </div>
         </div>
 
         <div class="callout info">
             <svg class="callout-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <div>
-                <strong>Nota Importante:</strong> El sistema opera sobre estándares web modernos y no requiere instalación de software propietario. Basta con abrir el archivo <code>index.html</code> en Google Chrome, Microsoft Edge, Mozilla Firefox o Safari.
+                <strong>Nota Importante:</strong> El sistema opera sobre estándares web modernos y no requiere
+                instalación de software propietario. Basta con abrir el archivo <code>index.html</code> en Google
+                Chrome, Microsoft Edge, Mozilla Firefox o Safari.
             </div>
         </div>
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi</span>
-            <span>Página 2 de 10</span>
+            <span>Página 2 de 11</span>
         </div>
     </div>
 
@@ -714,15 +763,23 @@
 
         <h3 class="subsection-title">1.1 Introducción</h3>
         <p>
-            El control de insumos y recursos materiales en centros educativos y de formación técnica demanda precisión, transparencia y agilidad. El presente sistema automatiza los procesos del almacén central de <strong>ESTi</strong>, garantizando que cada pieza que ingresa o egresa quede asentada de inmediato con su responsable, fecha y cantidad.
+            El control de insumos y recursos materiales en centros educativos y de formación técnica demanda precisión,
+            transparencia y agilidad. El presente sistema automatiza los procesos del almacén central de
+            <strong>ESTi</strong>, garantizando que cada pieza que ingresa o egresa quede asentada de inmediato con su
+            responsable, fecha y cantidad.
         </p>
 
         <h3 class="subsection-title">1.2 Objetivos Principales</h3>
         <ul style="margin-left: 20px; margin-bottom: 14px; color: var(--slate-700);">
-            <li style="margin-bottom: 6px;"><strong>Control de Stock en Tiempo Real:</strong> Conocer al instante la cantidad de piezas y existencias en la hoja principal <code>INVENTARIO</code>.</li>
-            <li style="margin-bottom: 6px;"><strong>Agilidad en Ventanilla de Entrega:</strong> Registrar la salida de artículos en menos de 10 segundos gracias al autocompletado y selección guiada de empleados.</li>
-            <li style="margin-bottom: 6px;"><strong>Mantenimiento Autónomo de Catálogo:</strong> Permitir al encargado dar de alta nuevos productos, corregir descripciones o retirar artículos obsoletos sin tocar las fórmulas de Excel.</li>
-            <li style="margin-bottom: 6px;"><strong>Auditoría Clara:</strong> Registro histórico con fecha, tipo de personal, destinatario y observaciones específicas.</li>
+            <li style="margin-bottom: 6px;"><strong>Control de Stock en Tiempo Real:</strong> Conocer al instante la
+                cantidad de piezas y existencias en la hoja principal <code>INVENTARIO</code>.</li>
+            <li style="margin-bottom: 6px;"><strong>Agilidad en Ventanilla de Entrega:</strong> Registrar la salida de
+                artículos en menos de 10 segundos gracias al autocompletado y selección guiada de empleados.</li>
+            <li style="margin-bottom: 6px;"><strong>Mantenimiento Autónomo de Catálogo:</strong> Permitir al encargado
+                dar de alta nuevos productos, corregir descripciones o retirar artículos obsoletos sin tocar las
+                fórmulas de Excel.</li>
+            <li style="margin-bottom: 6px;"><strong>Auditoría Clara:</strong> Registro histórico con fecha, tipo de
+                personal, destinatario y observaciones específicas.</li>
         </ul>
 
         <h3 class="subsection-title">1.3 Requisitos del Sistema y Dispositivos</h3>
@@ -760,7 +817,8 @@
 
         <h3 class="subsection-title">1.4 Instalación como Aplicación (PWA)</h3>
         <p>
-            El sistema cuenta con manifiesto de aplicación web (<code>manifest.json</code>) y Service Worker (<code>sw.js</code>). Esto permite instalar el sistema como si fuera un programa independiente:
+            El sistema cuenta con manifiesto de aplicación web (<code>manifest.json</code>) y Service Worker
+            (<code>sw.js</code>). Esto permite instalar el sistema como si fuera un programa independiente:
         </p>
 
         <div class="steps-container">
@@ -768,21 +826,23 @@
                 <div class="step-num">1</div>
                 <div class="step-content">
                     <h5>En Google Chrome o Microsoft Edge (Computadora)</h5>
-                    <p>Haz clic en el ícono de pantalla con flecha (<strong>"Instalar aplicación"</strong>) ubicado en el extremo derecho de la barra de direcciones del navegador.</p>
+                    <p>Haz clic en el ícono de pantalla con flecha (<strong>"Instalar aplicación"</strong>) ubicado en
+                        el extremo derecho de la barra de direcciones del navegador.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num">2</div>
                 <div class="step-content">
                     <h5>En Celulares y Tablets (Android / iOS)</h5>
-                    <p>Abre el menú de opciones del navegador (tres puntos o botón compartir) y pulsa sobre <strong>"Agregar a la pantalla principal"</strong>.</p>
+                    <p>Abre el menú de opciones del navegador (tres puntos o botón compartir) y pulsa sobre
+                        <strong>"Agregar a la pantalla principal"</strong>.</p>
                 </div>
             </div>
         </div>
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi</span>
-            <span>Página 3 de 10</span>
+            <span>Página 3 de 11</span>
         </div>
     </div>
 
@@ -801,24 +861,29 @@
         </h2>
 
         <p>
-            La interfaz de usuario ha sido concebida bajo los principios de máxima legibilidad, ergonomía visual y accesibilidad. Todo el contenido está organizado en dos grandes bloques operativos accesibles simultáneamente en pantallas amplias o apilados en dispositivos móviles.
+            La interfaz de usuario ha sido concebida bajo los principios de máxima legibilidad, ergonomía visual y
+            accesibilidad. Todo el contenido está organizado en dos grandes bloques operativos accesibles
+            simultáneamente en pantallas amplias o apilados en dispositivos móviles.
         </p>
 
         <h3 class="subsection-title">2.1 Barra Superior (Navbar Sticky)</h3>
         <p>
-            Ubicada de forma permanente en la parte superior, la barra de navegación permite verificar de un vistazo la salud y el estado del sistema en todo momento:
+            Ubicada de forma permanente en la parte superior, la barra de navegación permite verificar de un vistazo la
+            salud y el estado del sistema en todo momento:
         </p>
 
         <div class="ui-mockup">
             <div class="ui-mockup-header">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <div style="width: 22px; height: 22px; border-radius: 6px; background: #2563eb; color: white; display: flex; align-items: center; justify-content: center; font-size: 11px;">📦</div>
+                    <div
+                        style="width: 22px; height: 22px; border-radius: 6px; background: #2563eb; color: white; display: flex; align-items: center; justify-content: center; font-size: 11px;">
+                        📦</div>
                     <span style="color: var(--slate-900);">GESTOR DE INVENTARIOS ESTI</span>
                 </div>
-                <div style="display: flex; gap: 8px; align-items: center;">
+                <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
                     <span class="badge badge-blue">Total en catálogo: 148 artículos</span>
+                    <span class="badge badge-amber">📅 Corte Anual 2026</span>
                     <span class="badge badge-green">🟢 Google Sheets Conectado</span>
-                    <span class="badge badge-blue">📄 Manual de Usuario</span>
                 </div>
             </div>
             <div style="font-size: 11.5px; color: var(--slate-600); padding: 4px;">
@@ -843,17 +908,26 @@
                 <tr>
                     <td><strong>Contador de Catálogo</strong></td>
                     <td><code>#contadorProductos</code></td>
-                    <td>Muestra la cantidad total de artículos registrados actualmente en la base de datos de Google Sheets (ej: <em>"148 artículos"</em>). Se actualiza automáticamente tras altas o bajas.</td>
+                    <td>Muestra la cantidad total de artículos registrados actualmente en la base de datos de Google
+                        Sheets (ej: <em>"148 artículos"</em>). Se actualiza automáticamente tras altas o bajas.</td>
+                </tr>
+                <tr>
+                    <td><strong>Botón Corte Anual</strong></td>
+                    <td><code>#btnAbrirCorteAnual</code></td>
+                    <td>Muestra el año activo (<code>#badgeAnioActivo</code>) y abre el panel para descargar respaldo
+                        <code>.xlsx</code> o generar el libro del siguiente año conservando el actual intacto.</td>
                 </tr>
                 <tr>
                     <td><strong>Indicador de Conexión</strong></td>
                     <td>Insignia verde con pulso</td>
-                    <td>Informa que la pasarela de Google Apps Script está en línea y lista para procesar transacciones.</td>
+                    <td>Informa que la pasarela de Google Apps Script está en línea y lista para procesar transacciones.
+                    </td>
                 </tr>
                 <tr>
                     <td><strong>Acceso al Manual</strong></td>
-                    <td>Botón de PDF</td>
-                    <td>Permite a cualquier usuario abrir o descargar el presente documento oficial en formato PDF en una nueva pestaña.</td>
+                    <td>Botón flotante de PDF</td>
+                    <td>Ubicado en la esquina inferior izquierda, permite abrir o descargar el presente manual oficial en
+                        formato PDF en cualquier momento.</td>
                 </tr>
             </tbody>
         </table>
@@ -863,7 +937,8 @@
             <div class="feature-card" style="border-left: 4px solid var(--primary);">
                 <h4 style="color: var(--primary);">Columna 1: Registro de Movimientos (7 cols)</h4>
                 <p>
-                    Ubicada a la izquierda en computadoras. Es el módulo de mayor frecuencia de uso. Contiene dos pestañas:
+                    Ubicada a la izquierda en computadoras. Es el módulo de mayor frecuencia de uso. Contiene dos
+                    pestañas:
                 </p>
                 <ul style="margin: 6px 0 0 16px; font-size: 11.5px; color: var(--slate-700);">
                     <li><strong>📤 Salida de Material:</strong> Entrega a intendentes o maestros.</li>
@@ -885,7 +960,7 @@
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi</span>
-            <span>Página 4 de 10</span>
+            <span>Página 4 de 11</span>
         </div>
     </div>
 
@@ -904,7 +979,8 @@
         </h2>
 
         <p>
-            El formulario de <strong>Salida de Material</strong> se utiliza cada vez que un trabajador de intendencia, docente o empleado de tiempo completo solicita y retira productos del almacén para sus labores.
+            El formulario de <strong>Salida de Material</strong> se utiliza cada vez que un trabajador de intendencia,
+            docente o empleado de tiempo completo solicita y retira productos del almacén para sus labores.
         </p>
 
         <h3 class="subsection-title">3.1 Procedimiento de Registro Paso a Paso</h3>
@@ -914,42 +990,50 @@
                 <div class="step-num">1</div>
                 <div class="step-content">
                     <h5>Verificar Fecha del Movimiento</h5>
-                    <p>El sistema asigna por defecto la fecha actual de forma automática. Si estás capturando un vale de salida extemporáneo, puedes hacer clic sobre el calendario y elegir el día correspondiente.</p>
+                    <p>El sistema asigna por defecto la fecha actual de forma automática. Si estás capturando un vale de
+                        salida extemporáneo, puedes hacer clic sobre el calendario y elegir el día correspondiente.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num">2</div>
                 <div class="step-content">
                     <h5>Buscar la Descripción del Producto</h5>
-                    <p>Empieza a escribir el nombre del artículo en el campo <em>"Descripción del Producto"</em>. Aparecerá una lista predictiva con las coincidencias del catálogo. Selecciona el artículo deseado.</p>
+                    <p>Empieza a escribir el nombre del artículo en el campo <em>"Descripción del Producto"</em>.
+                        Aparecerá una lista predictiva con las coincidencias del catálogo. Selecciona el artículo
+                        deseado.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num">3</div>
                 <div class="step-content">
                     <h5>Comprobación Automática de Código</h5>
-                    <p>El campo <em>"Código"</em> se llenará al instante de forma automática (ej. <code>ESTi-ZO266</code>). Este campo está protegido contra escritura para garantizar la coherencia con la base de datos.</p>
+                    <p>El campo <em>"Código"</em> se llenará al instante de forma automática (ej.
+                        <code>ESTi-ZO266</code>). Este campo está protegido contra escritura para garantizar la
+                        coherencia con la base de datos.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num">4</div>
                 <div class="step-content">
                     <h5>Seleccionar Tipo de Personal (Intendente vs. Tiempos Completos)</h5>
-                    <p>Haz clic en el botón correspondiente. Verás cómo cambia el selector de empleados y las opciones disponibles.</p>
+                    <p>Haz clic en el botón correspondiente. Verás cómo cambia el selector de empleados y las opciones
+                        disponibles.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num">5</div>
                 <div class="step-content">
                     <h5>Elegir el Empleado Receptor e Ingresar Cantidad</h5>
-                    <p>Selecciona la persona que recibe el material e indica el número de unidades en el campo <em>"Cantidad"</em> (mínimo 1).</p>
+                    <p>Selecciona la persona que recibe el material e indica el número de unidades en el campo
+                        <em>"Cantidad"</em> (mínimo 1).</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num">6</div>
                 <div class="step-content">
                     <h5>Observaciones y Guardar</h5>
-                    <p>Opcionalmente escribe notas (área asignada, motivo especial) y presiona <strong>"Guardar Registro de Salida"</strong>. El sistema enviará los datos y mostrará un mensaje verde de éxito.</p>
+                    <p>Opcionalmente escribe notas (área asignada, motivo especial) y presiona <strong>"Guardar Registro
+                            de Salida"</strong>. El sistema enviará los datos y mostrará un mensaje verde de éxito.</p>
                 </div>
             </div>
         </div>
@@ -967,28 +1051,33 @@
                 <tr>
                     <td><span class="badge badge-blue">Intendente</span></td>
                     <td>Personal de intendencia y mantenimiento (11 trabajadores predeterminados).</td>
-                    <td>Muestra una lista desplegable directa con los 11 nombres en mayúsculas (Hermelinda, Maika, Lili, Diego, Anita, Ricardo, Oscar, Jesus, Gabriela, Cynthia, Enrique).</td>
+                    <td>Muestra una lista desplegable directa con los 11 nombres en mayúsculas (Hermelinda, Maika, Lili,
+                        Diego, Anita, Ricardo, Oscar, Jesus, Gabriela, Cynthia, Enrique).</td>
                 </tr>
                 <tr>
                     <td><span class="badge badge-blue">Tiempos Completos</span></td>
                     <td>Docentes, profesores y personal académico de tiempo completo (50+ maestros).</td>
-                    <td>Despliega automáticamente una barra de búsqueda <em>"Filtrar por nombre o apellido..."</em> para localizar al maestro al instante mientras se teclea.</td>
+                    <td>Despliega automáticamente una barra de búsqueda <em>"Filtrar por nombre o apellido..."</em> para
+                        localizar al maestro al instante mientras se teclea.</td>
                 </tr>
             </tbody>
         </table>
 
         <div class="callout warning">
             <svg class="callout-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
             <div>
-                <strong>Validación de Código:</strong> Si escribes manualmente una descripción que no existe en el catálogo, el campo Código permanecerá vacío. El botón de guardar te alertará con el mensaje: <em>"Selecciona un producto válido de la lista"</em>.
+                <strong>Validación de Código:</strong> Si escribes manualmente una descripción que no existe en el
+                catálogo, el campo Código permanecerá vacío. El botón de guardar te alertará con el mensaje:
+                <em>"Selecciona un producto válido de la lista"</em>.
             </div>
         </div>
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi</span>
-            <span>Página 5 de 10</span>
+            <span>Página 5 de 11</span>
         </div>
     </div>
 
@@ -1007,12 +1096,14 @@
         </h2>
 
         <p>
-            El módulo de <strong>Entrada de Material</strong> permite reabastecer el stock disponible en el almacén cuando se reciben pedidos de proveedores, donaciones o partidas presupuestales de insumos.
+            El módulo de <strong>Entrada de Material</strong> permite reabastecer el stock disponible en el almacén
+            cuando se reciben pedidos de proveedores, donaciones o partidas presupuestales de insumos.
         </p>
 
         <h3 class="subsection-title">4.1 ¿Cómo Funciona la Entrada en la Hoja de Inventario?</h3>
         <p>
-            A diferencia de una simple bitácora, este módulo está programado para interactuar matemáticamente con la columna <strong>"Piezas" (Celda E)</strong> de la hoja <code>INVENTARIO</code> en Google Sheets:
+            A diferencia de una simple bitácora, este módulo está programado para interactuar matemáticamente con la
+            columna <strong>"Piezas" (Celda E)</strong> de la hoja <code>INVENTARIO</code> en Google Sheets:
         </p>
 
         <div class="ui-mockup" style="background: var(--success-bg); border-color: #a7f3d0;">
@@ -1031,35 +1122,40 @@
                 <div class="step-num" style="background: var(--success);">1</div>
                 <div class="step-content">
                     <h5>Activar la Pestaña "Entrada de Material"</h5>
-                    <p>En el selector superior de la primera columna, pulsa el botón verde <strong>"📥 Entrada de Material"</strong>.</p>
+                    <p>En el selector superior de la primera columna, pulsa el botón verde <strong>"📥 Entrada de
+                            Material"</strong>.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num" style="background: var(--success);">2</div>
                 <div class="step-content">
                     <h5>Localizar el Producto</h5>
-                    <p>Escribe en <em>"Descripción del Producto"</em>. La lista inteligente te sugerirá los artículos registrados en el catálogo.</p>
+                    <p>Escribe en <em>"Descripción del Producto"</em>. La lista inteligente te sugerirá los artículos
+                        registrados en el catálogo.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num" style="background: var(--success);">3</div>
                 <div class="step-content">
                     <h5>Comprobar Autocompletado del Código</h5>
-                    <p>El código institucional se mostrará de inmediato en el campo de solo lectura (ej: <code>ESTi-JA112</code>).</p>
+                    <p>El código institucional se mostrará de inmediato en el campo de solo lectura (ej:
+                        <code>ESTi-JA112</code>).</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num" style="background: var(--success);">4</div>
                 <div class="step-content">
                     <h5>Ingresar "Piezas que Entran"</h5>
-                    <p>Escribe la cantidad exacta de unidades recibidas (número entero positivo, por ejemplo: <code>24</code>).</p>
+                    <p>Escribe la cantidad exacta de unidades recibidas (número entero positivo, por ejemplo:
+                        <code>24</code>).</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num" style="background: var(--success);">5</div>
                 <div class="step-content">
                     <h5>Confirmar con "Registrar Entrada al Inventario"</h5>
-                    <p>Al hacer clic en el botón verde, la aplicación envía los datos al servidor de Google, suma las piezas en la celda correspondiente y actualiza la memoria local del catálogo.</p>
+                    <p>Al hacer clic en el botón verde, la aplicación envía los datos al servidor de Google, suma las
+                        piezas en la celda correspondiente y actualiza la memoria local del catálogo.</p>
                 </div>
             </div>
         </div>
@@ -1076,38 +1172,57 @@
             </thead>
             <tbody>
                 <tr>
+                    <td><strong>Fecha de Entrada</strong></td>
+                    <td>Fecha (Selector)</td>
+                    <td><span class="badge badge-red">Sí</span></td>
+                    <td>Fecha en la que ingresa el material al almacén. Se inicializa por defecto con la fecha del día
+                        actual.</td>
+                </tr>
+                <tr>
                     <td><strong>Descripción del Producto</strong></td>
                     <td>Texto (Datalist)</td>
                     <td><span class="badge badge-red">Sí</span></td>
-                    <td>Debe coincidir con un artículo existente en el catálogo para recuperar su código y fila exacta.</td>
+                    <td>Debe coincidir con un artículo existente en el catálogo para recuperar su código y fila exacta.
+                    </td>
                 </tr>
                 <tr>
                     <td><strong>Código</strong></td>
                     <td>Texto (Readonly)</td>
                     <td><span class="badge badge-blue">Auto</span></td>
-                    <td>Se genera de modo automático. Si está en blanco no se permite el envío.</td>
+                    <td>Se genera de modo automático al seleccionar el producto. Si está en blanco no se permite el
+                        envío.</td>
                 </tr>
                 <tr>
-                    <td><strong>Piezas que Entran</strong></td>
+                    <td><strong>Cantidad que Entra (Piezas)</strong></td>
                     <td>Numérico entero</td>
                     <td><span class="badge badge-red">Sí</span></td>
-                    <td>Valor numérico mayor a cero (mínimo 1). No admite números negativos ni decimales.</td>
+                    <td>Valor numérico mayor a cero (mínimo 1). Se acumulará sumando al stock ya existente en el
+                        inventario.</td>
+                </tr>
+                <tr>
+                    <td><strong>Observaciones</strong></td>
+                    <td>Texto (Opcional)</td>
+                    <td><span class="badge badge-blue">Opcional</span></td>
+                    <td>Notas de recepción, número de factura, proveedor o detalles adicionales del lote recibido.</td>
                 </tr>
             </tbody>
         </table>
 
         <div class="callout success">
             <svg class="callout-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <div>
-                <strong>Retroalimentación Inmediata:</strong> Al completarse el proceso, el sistema limpia los campos automáticamente y muestra el aviso de confirmación: <em>"¡Entrada registrada con éxito en celda E!"</em> durante 3.5 segundos.
+                <strong>Retroalimentación Inmediata:</strong> Al completarse el proceso, la entrada se añade a la tabla
+                <code>ENTRADAS</code>, se suma al stock en <code>INVENTARIO</code>, el sistema limpia los campos y
+                confirma: <em>"¡Entrada registrada con éxito en ENTRADAS e inventario actualizado!"</em>.
             </div>
         </div>
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi</span>
-            <span>Página 6 de 10</span>
+            <span>Página 6 de 11</span>
         </div>
     </div>
 
@@ -1126,7 +1241,9 @@
         </h2>
 
         <p>
-            El catálogo es la columna vertebral del sistema. Define todos los artículos, códigos y unidades de medida registrados en la hoja <code>INVENTARIO</code>. La segunda columna de la aplicación permite gestionar el ciclo de vida de los productos.
+            El catálogo es la columna vertebral del sistema. Define todos los artículos, códigos y unidades de medida
+            registrados en la hoja <code>INVENTARIO</code>. La segunda columna de la aplicación permite gestionar el
+            ciclo de vida de los productos.
         </p>
 
         <h3 class="subsection-title">5.1 Pestaña "Agregar" (Alta de Nuevo Producto)</h3>
@@ -1154,7 +1271,8 @@
                     <td><strong>Descripción</strong></td>
                     <td>Mayúsculas (ej: <code>JABON ZOTE</code>)</td>
                     <td><span class="badge badge-red">Obligatorio</span></td>
-                    <td>Nombre comercial o técnico del artículo. El sistema lo convierte automáticamente a mayúsculas.</td>
+                    <td>Nombre comercial o técnico del artículo. El sistema lo convierte automáticamente a mayúsculas.
+                    </td>
                 </tr>
                 <tr>
                     <td><strong>Existencia</strong></td>
@@ -1173,14 +1291,17 @@
 
         <div class="callout info">
             <svg class="callout-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <div>
-                Al pulsar <strong>"Agregar al inventario"</strong>, la fila se inserta en Google Sheets y el catálogo local se actualiza en memoria, aumentando el contador superior de artículos.
+                Al pulsar <strong>"Agregar al inventario"</strong>, la fila se inserta en Google Sheets y el catálogo
+                local se actualiza en memoria, aumentando el contador superior de artículos.
             </div>
         </div>
 
-        <h3 class="subsection-title" style="margin-top: 18px;">5.2 Pestaña "Modificar" (Edición de Artículos Existentes)</h3>
+        <h3 class="subsection-title" style="margin-top: 18px;">5.2 Pestaña "Modificar" (Edición de Artículos Existentes)
+        </h3>
         <p>
             Sirve para corregir errores ortográficos, actualizar códigos o modificar las existencias base:
         </p>
@@ -1189,29 +1310,33 @@
             <div class="step-card">
                 <div class="step-num" style="background: var(--warning);">1</div>
                 <div class="step-content">
-                    <h5>Seleccionar Producto a Editar</h5>
-                    <p>Haz clic en el menú desplegable <em>"Seleccionar Producto a Editar"</em> y escoge el artículo.</p>
+                    <h5>Buscar o Seleccionar Producto</h5>
+                    <p>Escribe en la casilla de búsqueda rápida para filtrar por código o descripción en tiempo real, o
+                        selecciona directamente del menú desplegable.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num" style="background: var(--warning);">2</div>
                 <div class="step-content">
                     <h5>Carga Automática de Datos</h5>
-                    <p>El sistema rellenará de inmediato los campos de Código, Descripción, Existencia y Piezas con los valores vigentes guardados en el servidor.</p>
+                    <p>El sistema rellenará de inmediato los campos de Código, Descripción, Existencia y Piezas con los
+                        valores vigentes guardados en el servidor.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num" style="background: var(--warning);">3</div>
                 <div class="step-content">
                     <h5>Editar y Guardar</h5>
-                    <p>Modifica los campos necesarios y pulsa el botón naranja <strong>"Modificar Producto"</strong>. Si cambiaste el código, el sistema mantendrá la referencia correcta mediante el parámetro interno <code>codigo_viejo</code>.</p>
+                    <p>Modifica los campos necesarios y pulsa el botón naranja <strong>"Modificar Producto"</strong>. Si
+                        cambiaste el código, el sistema mantendrá la referencia correcta mediante el parámetro interno
+                        <code>codigo_viejo</code>.</p>
                 </div>
             </div>
         </div>
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi</span>
-            <span>Página 7 de 10</span>
+            <span>Página 7 de 11</span>
         </div>
     </div>
 
@@ -1230,7 +1355,10 @@
         </h2>
 
         <p>
-            Eliminar un artículo de la base de datos es una operación de alto impacto, ya que borra la fila correspondiente en la hoja <code>INVENTARIO</code>. Por esta razón, el sistema incorpora un <strong>mecanismo de doble validación con ventana modal emergente</strong> que impide pérdidas accidentales de datos.
+            Eliminar un artículo de la base de datos es una operación de alto impacto, ya que borra la fila
+            correspondiente en la hoja <code>INVENTARIO</code>. Por esta razón, el sistema incorpora un
+            <strong>mecanismo de doble validación con ventana modal emergente</strong> que impide pérdidas accidentales
+            de datos.
         </p>
 
         <h3 class="subsection-title">6.1 Flujo de Eliminación Controlada</h3>
@@ -1240,40 +1368,48 @@
                 <div class="step-num" style="background: var(--danger);">1</div>
                 <div class="step-content">
                     <h5>Seleccionar la Pestaña "Eliminar"</h5>
-                    <p>Accede a la pestaña con el icono de papelera <strong>"🗑️ Eliminar"</strong> en la columna derecha.</p>
+                    <p>Accede a la pestaña con el icono de papelera <strong>"🗑️ Eliminar"</strong> en la columna
+                        derecha.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num" style="background: var(--danger);">2</div>
                 <div class="step-content">
-                    <h5>Elegir el Artículo</h5>
-                    <p>Despliega la lista <em>"Seleccionar Producto a Eliminar"</em> y elige el artículo que se desea dar de baja.</p>
+                    <h5>Buscar y Elegir el Artículo</h5>
+                    <p>Utiliza la casilla de filtro para encontrar el producto por su código o nombre al instante, y
+                        elígelo en la lista desplegable.</p>
                 </div>
             </div>
             <div class="step-card">
                 <div class="step-num" style="background: var(--danger);">3</div>
                 <div class="step-content">
                     <h5>Apertura del Modal de Seguridad</h5>
-                    <p>Al hacer clic en el botón rojo <strong>"Eliminar Producto"</strong>, el formulario <strong>NO</strong> borra de inmediato; en su lugar, se bloquea la pantalla con un fondo difuminado y aparece el cuadro de diálogo de confirmación.</p>
+                    <p>Al hacer clic en el botón rojo <strong>"Eliminar Producto"</strong>, el formulario
+                        <strong>NO</strong> borra de inmediato; en su lugar, se bloquea la pantalla con un fondo
+                        difuminado y aparece el cuadro de diálogo de confirmación.</p>
                 </div>
             </div>
         </div>
 
-        <div class="ui-mockup" style="border: 2px dashed #fca5a5; background: #fff5f5; text-align: center; padding: 20px;">
+        <div class="ui-mockup"
+            style="border: 2px dashed #fca5a5; background: #fff5f5; text-align: center; padding: 20px;">
             <div style="font-size: 32px; margin-bottom: 6px;">⚠️</div>
             <div style="font-weight: 800; font-size: 15px; color: var(--danger);">¿Eliminar producto?</div>
             <p style="font-size: 12px; color: var(--slate-600); margin: 6px auto; max-width: 400px;">
                 Estás a punto de eliminar definitivamente el producto:
             </p>
-            <div style="display: inline-block; background: #fee2e2; color: #991b1b; padding: 6px 16px; border-radius: 8px; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-bottom: 12px; border: 1px solid #fecaca;">
+            <div
+                style="display: inline-block; background: #fee2e2; color: #991b1b; padding: 6px 16px; border-radius: 8px; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 13px; margin-bottom: 12px; border: 1px solid #fecaca;">
                 ESTi-ZO266 - JABON ZOTE
             </div>
             <p style="font-size: 11px; color: var(--slate-600); margin-bottom: 16px;">
                 Esta acción no se puede deshacer en tu hoja de Excel.
             </p>
             <div style="display: flex; gap: 12px; justify-content: center;">
-                <span class="badge" style="background: #e2e8f0; color: #334155; padding: 6px 14px; font-size: 11px;">[ Cancelar ]</span>
-                <span class="badge" style="background: #dc2626; color: white; padding: 6px 14px; font-size: 11px;">[ Sí, eliminar ]</span>
+                <span class="badge" style="background: #e2e8f0; color: #334155; padding: 6px 14px; font-size: 11px;">[
+                    Cancelar ]</span>
+                <span class="badge" style="background: #dc2626; color: white; padding: 6px 14px; font-size: 11px;">[ Sí,
+                    eliminar ]</span>
             </div>
         </div>
 
@@ -1282,168 +1418,320 @@
         <ul style="margin-left: 20px; font-size: 12.5px; color: var(--slate-700);">
             <li>Hacer clic en el botón gris <strong>"Cancelar"</strong> dentro del modal.</li>
             <li>Hacer clic en la <strong>"X"</strong> ubicada en la esquina superior derecha del cuadro.</li>
-            <li>Presionar la tecla <kbd style="background: var(--slate-200); padding: 2px 6px; border-radius: 4px; font-size: 11px;">ESC</kbd> en el teclado físico o tocar cualquier parte oscura fuera de la tarjeta.</li>
+            <li>Presionar la tecla <kbd
+                    style="background: var(--slate-200); padding: 2px 6px; border-radius: 4px; font-size: 11px;">ESC</kbd>
+                en el teclado físico o tocar cualquier parte oscura fuera de la tarjeta.</li>
         </ul>
 
         <div class="callout danger">
             <svg class="callout-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
             <div>
-                <strong>Irreversibilidad:</strong> Una vez confirmado con el botón <em>"Sí, eliminar"</em>, la fila se elimina definitivamente de Google Sheets. Si necesitas recuperarlo, deberás volver a darlo de alta en la pestaña <em>Agregar</em> o restaurarlo desde el historial de versiones del propio Google Drive.
+                <strong>Irreversibilidad:</strong> Una vez confirmado con el botón <em>"Sí, eliminar"</em>, la fila se
+                elimina definitivamente de Google Sheets. Si necesitas recuperarlo, deberás volver a darlo de alta en la
+                pestaña <em>Agregar</em> o restaurarlo desde el historial de versiones del propio Google Drive.
             </div>
         </div>
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi</span>
-            <span>Página 8 de 10</span>
+            <span>Página 8 de 11</span>
         </div>
     </div>
 
     <!-- ============================================================
-         PÁGINA 9: ARQUITECTURA TÉCNICA Y GOOGLE SHEETS
+         PÁGINA 9: MÓDULO DE CORTE ANUAL Y NUEVO EJERCICIO
          ============================================================ -->
     <div class="page">
         <div class="page-header">
             <span>GESTOR DE INVENTARIOS ESTI • MANUAL DE USUARIO</span>
-            <span>CAPÍTULO 7 • ARQUITECTURA Y GOOGLE SHEETS</span>
+            <span>CAPÍTULO 7 • CORTE ANUAL Y NUEVO ARCHIVO</span>
         </div>
 
         <h2 class="section-title">
             <span class="section-num">7</span>
-            Arquitectura Técnica y Conexión con Google Sheets
+            Módulo de Corte Anual y Generación de Nuevo Archivo
         </h2>
 
         <p>
-            El sistema se compone de una arquitectura sin servidor (Serverless) altamente eficiente, dividida entre una interfaz de cliente web y un backend en la nube de Google.
+            Al concluir cada ejercicio anual, el botón <strong>Corte Anual</strong> de la barra superior permite generar
+            un nuevo libro de control en Google Drive para el siguiente año sin perder trazabilidad ni reconfigurar la
+            aplicación web. El libro del año cerrado permanece <strong>100% intacto</strong> como respaldo histórico.
         </p>
 
-        <h3 class="subsection-title">7.1 Diagrama de Flujo de Datos</h3>
-        <div class="ui-mockup" style="background: var(--slate-50); padding: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 8px;">
-                <div style="flex: 1; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--slate-200);">
-                    <div style="font-size: 16px;">💻</div>
-                    <div style="font-weight: 700; font-size: 11px;">Cliente Web / PWA</div>
-                    <div style="font-size: 9.5px; color: var(--slate-500);">app.js + index.html</div>
+        <h3 class="subsection-title">7.1 Paso a Paso para Ejecutar un Corte Anual</h3>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-num" style="background: var(--warning);">1</div>
+                <div class="step-content">
+                    <h5>Abrir el Panel de Corte Anual y Verificar Estadísticas</h5>
+                    <p>Pulsa el botón <strong>"📅 Corte Anual"</strong> en la barra superior. Se mostrará el nombre del
+                        archivo activo, el conteo de productos, salidas y entradas, además de accesos directos para
+                        abrir el libro o descargar un respaldo en Excel (<code>.xlsx</code>) en cualquier momento.</p>
                 </div>
-                <div style="color: var(--primary); font-weight: 800; font-size: 14px;">⇄ POST / GET ⇄</div>
-                <div style="flex: 1; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--slate-200);">
-                    <div style="font-size: 16px;">⚙️</div>
-                    <div style="font-weight: 700; font-size: 11px;">Google Apps Script</div>
-                    <div style="font-size: 9.5px; color: var(--slate-500);">Web App Exec Endpoint</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num" style="background: var(--warning);">2</div>
+                <div class="step-content">
+                    <h5>Definir Nuevo Año, Nombre y Opciones de Control</h5>
+                    <p>Confirma el <strong>Nuevo Año</strong> y el <strong>Nombre del Nuevo Archivo</strong> (sugeridos
+                        automáticamente) y marca las casillas deseadas: traspasar saldo final a piezas iniciales
+                        (respetando fórmulas), reiniciar la columna <code>E</code> (Entradas) en <code>0</code>, limpiar
+                        <code>Salidas</code>/<code>ENTRADAS</code> conservando encabezados y <strong>compartir
+                            automáticamente</strong> con las mismas personas y enlace del archivo actual.</p>
                 </div>
-                <div style="color: var(--success); font-weight: 800; font-size: 14px;">⇄ API ⇄</div>
-                <div style="flex: 1; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--slate-200);">
-                    <div style="font-size: 16px;">📊</div>
-                    <div style="font-weight: 700; font-size: 11px;">Google Sheets</div>
-                    <div style="font-size: 9.5px; color: var(--slate-500);">Hojas 'INVENTARIO' / 'Salidas'</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num" style="background: var(--warning);">3</div>
+                <div class="step-content">
+                    <h5>Confirmación de Seguridad Anti-Errores</h5>
+                    <p>Para evitar ejecuciones accidentales, el botón <strong>"Generar Nuevo Control"</strong> permanece
+                        bloqueado hasta escribir exactamente la frase solicitada (ej: <code>CORTE 2027</code>).</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num" style="background: var(--success);">4</div>
+                <div class="step-content">
+                    <h5>Cambio Automático y Descarga de Respaldo</h5>
+                    <p>Al terminar, la aplicación apunta automáticamente al nuevo libro sin modificar la URL de la Web
+                        App y muestra enlaces directos para <strong>abrir el nuevo Google Sheet</strong> o
+                        <strong>descargar el año cerrado en Excel (.xlsx)</strong>.</p>
                 </div>
             </div>
         </div>
 
-        <h3 class="subsection-title">7.2 Acciones Procesadas por el Backend</h3>
-        <table class="doc-table">
+        <div class="ui-mockup" style="border: 1.5px solid #fcd34d; background: #fffbeb; padding: 12px 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-weight: 800; font-size: 12px; color: #92400e;">📅 Corte Anual de Inventario</span>
+                <span class="badge badge-green">Respaldo .xlsx disponible</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; text-align: center;">
+                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px;">
+                    <div style="font-size: 9px; color: var(--slate-600); font-weight: 700;">PRODUCTOS</div>
+                    <div style="font-size: 12px; font-weight: 800; color: var(--slate-900);">148</div>
+                </div>
+                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px;">
+                    <div style="font-size: 9px; color: var(--slate-600); font-weight: 700;">SALIDAS</div>
+                    <div style="font-size: 12px; font-weight: 800; color: var(--primary);">312</div>
+                </div>
+                <div style="background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px;">
+                    <div style="font-size: 9px; color: var(--slate-600); font-weight: 700;">ENTRADAS</div>
+                    <div style="font-size: 12px; font-weight: 800; color: var(--success);">44</div>
+                </div>
+            </div>
+            <div style="font-size: 10.5px; color: #78350f; display: flex; justify-content: space-between; align-items: center;">
+                <span>☑ Saldos finales • ☑ Entradas en 0 • ☑ Limpiar movimientos • ☑ Copiar permisos</span>
+                <span class="badge" style="background: #d97706; color: white; padding: 4px 10px;">Confirmar: CORTE 2027</span>
+            </div>
+        </div>
+
+        <div class="callout success">
+            <svg class="callout-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+                <strong>Integridad Total y Permisos Compartidos:</strong> El libro del año cerrado nunca se altera y
+                permanece en la misma carpeta de Google Drive. El nuevo archivo conserva el catálogo
+                <code>INVENTARIO</code>, la lista <code>tiempos completos</code> y las fórmulas; además replica
+                automáticamente los <strong>editores, lectores y permiso de enlace</strong> del archivo original.
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>Control de Inventarios ESTi</span>
+            <span>Página 9 de 11</span>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         PÁGINA 10: ARQUITECTURA TÉCNICA Y GOOGLE SHEETS
+         ============================================================ -->
+    <div class="page">
+        <div class="page-header">
+            <span>GESTOR DE INVENTARIOS ESTI • MANUAL DE USUARIO</span>
+            <span>CAPÍTULO 8 • ARQUITECTURA Y GOOGLE SHEETS</span>
+        </div>
+
+        <h2 class="section-title">
+            <span class="section-num">8</span>
+            Arquitectura Técnica y Conexión con Google Sheets
+        </h2>
+
+        <p>
+            El sistema se compone de una arquitectura sin servidor (Serverless) altamente eficiente, dividida entre una
+            interfaz de cliente web y un backend en la nube de Google (Sheets + Drive + PropertiesService).
+        </p>
+
+        <h3 class="subsection-title">8.1 Diagrama de Flujo de Datos</h3>
+        <div class="ui-mockup" style="background: var(--slate-50); padding: 11px;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 8px;">
+                <div
+                    style="flex: 1; background: white; padding: 8px; border-radius: 8px; border: 1px solid var(--slate-200);">
+                    <div style="font-size: 15px;">💻</div>
+                    <div style="font-weight: 700; font-size: 10.5px;">Cliente Web / PWA</div>
+                    <div style="font-size: 9px; color: var(--slate-600);">app.js + index.html</div>
+                </div>
+                <div style="color: var(--primary); font-weight: 800; font-size: 13px;">⇄ POST / GET ⇄</div>
+                <div
+                    style="flex: 1; background: white; padding: 8px; border-radius: 8px; border: 1px solid var(--slate-200);">
+                    <div style="font-size: 15px;">⚙️</div>
+                    <div style="font-weight: 700; font-size: 10.5px;">Google Apps Script</div>
+                    <div style="font-size: 9px; color: var(--slate-600);">Sheets + DriveApp + Properties</div>
+                </div>
+                <div style="color: var(--success); font-weight: 800; font-size: 13px;">⇄ API ⇄</div>
+                <div
+                    style="flex: 1; background: white; padding: 8px; border-radius: 8px; border: 1px solid var(--slate-200);">
+                    <div style="font-size: 15px;">📊</div>
+                    <div style="font-weight: 700; font-size: 10.5px;">Google Sheets / Drive</div>
+                    <div style="font-size: 9px; color: var(--slate-600);">Libro Activo + Respaldos Anuales</div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="subsection-title">8.2 Acciones Procesadas por el Backend</h3>
+        <table class="doc-table" style="font-size: 10.5px;">
             <thead>
                 <tr>
-                    <th style="width: 25%;">Acción (Action)</th>
-                    <th style="width: 15%;">Método HTTP</th>
-                    <th style="width: 60%;">Impacto en el Libro de Google Sheets</th>
+                    <th style="width: 26%;">Acción (Action)</th>
+                    <th style="width: 12%;">Método</th>
+                    <th style="width: 62%;">Impacto en el Libro de Google Sheets / Drive</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td><code>(default / sin action)</code></td>
                     <td><code>GET</code></td>
-                    <td>Consulta todas las filas de la hoja <code>INVENTARIO</code> y devuelve el catálogo completo en formato JSON con código, descripción, existencia y piezas.</td>
+                    <td>Consulta todas las filas de <code>INVENTARIO</code> del libro activo y devuelve el catálogo en
+                        JSON con código, descripción, existencia, piezas y entradas.</td>
                 </tr>
                 <tr>
                     <td><code>obtener_tiempos_completos</code></td>
                     <td><code>GET</code></td>
-                    <td>Consulta la pestaña <code>tiempos completos</code> para poblar dinámicamente la lista de docentes y profesores en el formulario de salidas.</td>
+                    <td>Consulta la pestaña <code>tiempos completos</code> para poblar dinámicamente la lista de
+                        docentes y personal en el formulario de salidas.</td>
+                </tr>
+                <tr>
+                    <td><code>obtener_info_sistema</code></td>
+                    <td><code>GET</code></td>
+                    <td>Devuelve metadatos del archivo activo (nombre, año vigente, conteo de registros, enlace
+                        <code>.xlsx</code> y resumen del último corte realizado).</td>
                 </tr>
                 <tr>
                     <td><code>registrar_movimiento</code></td>
                     <td><code>POST</code></td>
-                    <td>Inserta una nueva fila en la hoja de bitácora de salidas con: Fecha, Código, Descripción, Empleado, Cantidad y Observaciones.</td>
+                    <td>Inserta una nueva fila en la hoja <code>Salidas</code> con: Fecha, Código, Descripción,
+                        Cantidad, Empleado y Observaciones.</td>
                 </tr>
                 <tr>
                     <td><code>registrar_entrada</code></td>
                     <td><code>POST</code></td>
-                    <td>Ubica la fila del producto por su código y adiciona la cantidad numérica a la columna <strong>E</strong> de la hoja <code>INVENTARIO</code>.</td>
+                    <td>Registra el ingreso en <code>ENTRADAS</code> y suma automáticamente las piezas recibidas en la
+                        columna <code>E</code> de <code>INVENTARIO</code>.</td>
                 </tr>
                 <tr>
                     <td><code>agregar_producto</code></td>
                     <td><code>POST</code></td>
-                    <td>Agrega un nuevo registro al final del catálogo de productos.</td>
+                    <td>Agrega un nuevo registro al final del catálogo de productos validando código único.</td>
                 </tr>
                 <tr>
                     <td><code>modificar_producto</code></td>
                     <td><code>POST</code></td>
-                    <td>Busca por <code>codigo_viejo</code> y reemplaza los valores de las celdas de la fila respectiva.</td>
+                    <td>Busca por <code>codigo_viejo</code> y reemplaza los valores de las celdas de la fila respectiva.
+                    </td>
                 </tr>
                 <tr>
                     <td><code>eliminar_producto</code></td>
                     <td><code>POST</code></td>
-                    <td>Elimina físicamente la fila del artículo del libro maestro.</td>
+                    <td>Elimina físicamente la fila del artículo del libro activo.</td>
+                </tr>
+                <tr>
+                    <td><code>realizar_corte_anual</code></td>
+                    <td><code>POST</code></td>
+                    <td>Duplica el archivo en Drive, copia permisos de acceso, prepara el nuevo año (saldos/entradas/limpieza)
+                        y actualiza <code>PropertiesService</code> al nuevo ID sin cambiar la URL de la Web App.</td>
                 </tr>
             </tbody>
         </table>
 
-        <h3 class="subsection-title">7.3 Seguridad y Privacidad</h3>
+        <h3 class="subsection-title">8.3 Seguridad, Privacidad y Continuidad</h3>
         <p>
-            El script de Apps Script está configurado con permisos institucionales que garantizan que las solicitudes se procesen sin exponer las credenciales personales de los operadores. La comunicación siempre se realiza a través de canales cifrados HTTPS / SSL.
+            El backend se ejecuta con permisos institucionales sobre HTTPS/SSL sin exponer credenciales en el navegador.
+            El bloqueo con <code>LockService</code> impide cortes duplicados simultáneos y la función auxiliar
+            <code>resetearArchivoActivoAlOriginal()</code> permite revertir al libro base desde Apps Script si fuera
+            necesario.
         </p>
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi</span>
-            <span>Página 9 de 10</span>
+            <span>Página 10 de 11</span>
         </div>
     </div>
 
     <!-- ============================================================
-         PÁGINA 10: PREGUNTAS FRECUENTES, ERRORES Y FICHA TÉCNICA
+         PÁGINA 11: PREGUNTAS FRECUENTES, ERRORES Y FICHA TÉCNICA
          ============================================================ -->
     <div class="page">
         <div class="page-header">
             <span>GESTOR DE INVENTARIOS ESTI • MANUAL DE USUARIO</span>
-            <span>CAPÍTULO 8 • PREGUNTAS FRECUENTES Y SOPORTE</span>
+            <span>CAPÍTULO 9 • PREGUNTAS FRECUENTES Y SOPORTE</span>
         </div>
 
         <h2 class="section-title">
-            <span class="section-num">8</span>
+            <span class="section-num">9</span>
             Preguntas Frecuentes, Solución de Problemas y Créditos
         </h2>
 
-        <h3 class="subsection-title">8.1 Preguntas Frecuentes (FAQ)</h3>
+        <h3 class="subsection-title">9.1 Preguntas Frecuentes (FAQ)</h3>
 
-        <div style="margin-bottom: 12px;">
+        <div style="margin-bottom: 10px;">
             <p style="font-weight: 700; color: var(--slate-900); margin-bottom: 2px;">
                 ¿Qué hago si al seleccionar un producto no aparece el código?
             </p>
-            <p style="font-size: 12px; color: var(--slate-600); margin-bottom: 10px;">
-                Esto ocurre cuando el texto escrito en la descripción no coincide exactamente con ninguno de los nombres del catálogo. Borra el texto y selecciona la opción directamente de la lista desplegable que aparece al escribir.
+            <p style="font-size: 11.5px; color: var(--slate-600); margin-bottom: 8px;">
+                Esto ocurre cuando el texto escrito en la descripción no coincide exactamente con ninguno de los nombres
+                del catálogo. Borra el texto y selecciona la opción directamente de la lista desplegable que aparece al
+                escribir.
             </p>
         </div>
 
-        <div style="margin-bottom: 12px;">
+        <div style="margin-bottom: 10px;">
             <p style="font-weight: 700; color: var(--slate-900); margin-bottom: 2px;">
                 ¿Por qué el indicador dice "Error al cargar los datos del servidor"?
             </p>
-            <p style="font-size: 12px; color: var(--slate-600); margin-bottom: 10px;">
-                Verifica tu conexión a internet o comprueba si la red institucional tiene bloqueado el dominio <code>script.google.com</code>. Si la conexión se interrumpió temporalmente, recarga la página (<kbd>F5</kbd> o <kbd>Ctrl+R</kbd>).
+            <p style="font-size: 11.5px; color: var(--slate-600); margin-bottom: 8px;">
+                Verifica tu conexión a internet o comprueba si la red institucional tiene bloqueado el dominio
+                <code>script.google.com</code>. Si la conexión se interrumpió temporalmente, recarga la página
+                (<kbd>F5</kbd> o <kbd>Ctrl+R</kbd>).
             </p>
         </div>
 
-        <div style="margin-bottom: 12px;">
+        <div style="margin-bottom: 10px;">
+            <p style="font-weight: 700; color: var(--slate-900); margin-bottom: 2px;">
+                ¿Al hacer el corte anual se pierden datos o debo volver a compartir el archivo?
+            </p>
+            <p style="font-size: 11.5px; color: var(--slate-600); margin-bottom: 8px;">
+                No. El libro del año cerrado permanece 100% intacto en tu Google Drive (y puede descargarse en
+                <code>.xlsx</code>), mientras que el nuevo archivo se guarda en la misma carpeta y hereda
+                automáticamente los mismos editores, lectores y permiso de enlace del archivo anterior.
+            </p>
+        </div>
+
+        <div style="margin-bottom: 10px;">
             <p style="font-weight: 700; color: var(--slate-900); margin-bottom: 2px;">
                 ¿Puedo usar el sistema en varios equipos a la vez?
             </p>
-            <p style="font-size: 12px; color: var(--slate-600); margin-bottom: 10px;">
-                Sí. Al estar respaldado por la nube de Google, múltiples operadores pueden consultar y registrar movimientos desde diferentes computadoras o teléfonos en simultáneo sin generar conflictos de archivo bloqueado.
+            <p style="font-size: 11.5px; color: var(--slate-600); margin-bottom: 8px;">
+                Sí. Al estar respaldado por la nube de Google, múltiples operadores pueden consultar y registrar
+                movimientos desde diferentes computadoras o teléfonos en simultáneo sin generar conflictos de archivo
+                bloqueado.
             </p>
         </div>
 
-        <h3 class="subsection-title">8.2 Matriz de Solución de Problemas (Troubleshooting)</h3>
+        <h3 class="subsection-title">9.2 Matriz de Solución de Problemas (Troubleshooting)</h3>
         <table class="doc-table">
             <thead>
                 <tr>
@@ -1456,26 +1744,38 @@
                 <tr>
                     <td>El botón dice <em>"Guardando..."</em> pero no termina.</td>
                     <td>Latencia alta en el servicio de Google Apps Script.</td>
-                    <td>Espera 5 segundos. El sistema cuenta con control de tiempo de espera y reactivará el botón si detecta interrupción.</td>
+                    <td>Espera 5 segundos. El sistema cuenta con control de tiempo de espera y reactivará el botón si
+                        detecta interrupción.</td>
                 </tr>
                 <tr>
                     <td>No encuentro a un maestro de tiempo completo.</td>
                     <td>El nombre tiene acentos o un orden distinto de apellidos.</td>
-                    <td>Utiliza la casilla de filtro escribiendo solo una palabra clave de su primer nombre o apellido.</td>
+                    <td>Utiliza la casilla de filtro escribiendo solo una palabra clave de su primer nombre o apellido.
+                    </td>
+                </tr>
+                <tr>
+                    <td>El aviso de Corte Anual indica que falta actualizar Apps Script.</td>
+                    <td>El script en Google aún tiene una versión anterior sin permisos de Drive.</td>
+                    <td>Pega la versión actual de <code>google_apps_script.js</code>, implementa una <strong>Nueva
+                            versión</strong> y acepta el permiso de Google Drive.</td>
                 </tr>
                 <tr>
                     <td>Los cambios en el catálogo no se ven reflejados.</td>
                     <td>Caché antigua del navegador.</td>
-                    <td>Presiona <kbd>Ctrl</kbd> + <kbd>F5</kbd> para forzar la actualización limpia del Service Worker.</td>
+                    <td>Presiona <kbd>Ctrl</kbd> + <kbd>F5</kbd> para forzar la actualización limpia del Service Worker.
+                    </td>
                 </tr>
             </tbody>
         </table>
 
-        <div class="ui-mockup" style="background: linear-gradient(to right, #f8fafc, #edf2f7); border-left: 4px solid var(--primary); margin-top: 18px; padding: 16px;">
-            <h4 style="margin: 0 0 6px 0; color: var(--slate-900); font-size: 13px;">Ficha Técnica y Créditos del Proyecto</h4>
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 11.5px; color: var(--slate-700);">
+        <div class="ui-mockup"
+            style="background: linear-gradient(to right, #f8fafc, #edf2f7); border-left: 4px solid var(--primary); margin-top: 14px; padding: 14px;">
+            <h4 style="margin: 0 0 6px 0; color: var(--slate-900); font-size: 13px;">Ficha Técnica y Créditos del
+                Proyecto</h4>
+            <div
+                style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 11.5px; color: var(--slate-700);">
                 <div><strong>Proyecto:</strong> Sistema de Control de Inventarios ESTi</div>
-                <div><strong>Versión:</strong> 2.1 (Producción)</div>
+                <div><strong>Versión:</strong> 2.2 (Producción)</div>
                 <div><strong>Desarrollador:</strong> Daniel Camilo Garcia Galicia</div>
                 <div><strong>Año de Edición:</strong> 2026</div>
                 <div><strong>Marco Institucional:</strong> Prácticas Profesionales ESTi</div>
@@ -1485,7 +1785,7 @@
 
         <div class="page-footer">
             <span>Control de Inventarios ESTi • Realizado por Daniel Camilo Garcia Galicia</span>
-            <span>Página 10 de 10 • Fin del Manual</span>
+            <span>Página 11 de 11 • Fin del Manual</span>
         </div>
     </div>
 
