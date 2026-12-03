@@ -1,4 +1,4 @@
-const CACHE_NAME = 'inventario-cache-v12';
+const CACHE_NAME = 'inventario-cache-v14';
 const APP_FILES = ['index.html', 'manifest.json', 'sw.js', 'style.css', 'app.js', 'manual_usuario.pdf', 'manual_usuario.html'];
 
 const appUrl = fileName => new URL(fileName, self.registration.scope).href;
