@@ -430,6 +430,7 @@ window.addEventListener('load', () => {
     cargarCatalogo();
     cargarTiemposCompletos();
     actualizarSelectPersonal();
+    cargarInfoSistema(true);
 });
 if (document.getElementById('fecha')) {
     document.getElementById('fecha').valueAsDate = new Date();
@@ -891,5 +892,347 @@ if (btnLimpiarFiltroDel) {
             actualizarSelectDel('');
             input.focus();
         }
+    });
+}
+
+// ========================================================
+// 13. CORTE ANUAL Y GENERACIÓN DE NUEVO EXCEL / GOOGLE SHEET
+// ========================================================
+let infoSistemaActual = null;
+let corteEnProceso = false;
+let nombreArchivoEditadoManualmente = false;
+
+const modalCorteAnual = document.getElementById('modalCorteAnual');
+const modalCorteAnualCard = document.getElementById('modalCorteAnualCard');
+const btnAbrirCorteAnual = document.getElementById('btnAbrirCorteAnual');
+const btnCerrarCorteX = document.getElementById('btnCerrarCorteX');
+const btnCancelarCorte = document.getElementById('btnCancelarCorte');
+const btnEjecutarCorte = document.getElementById('btnEjecutarCorte');
+const btnFinalizarCorte = document.getElementById('btnFinalizarCorte');
+
+const inputCorteAnio = document.getElementById('corteAnioNuevo');
+const inputCorteNombre = document.getElementById('corteNombreArchivo');
+const inputCorteConfirm = document.getElementById('corteInputConfirmacion');
+const spanFraseRequerida = document.getElementById('corteFraseRequerida');
+const divCorteError = document.getElementById('corteMensajeError');
+const divCorteAvisoBackend = document.getElementById('corteAvisoBackend');
+const seccionCorteForm = document.getElementById('corteSeccionForm');
+const seccionCorteExito = document.getElementById('corteSeccionExito');
+
+function sugerirNombreArchivoCorte(anio) {
+    const base = (infoSistemaActual && infoSistemaActual.nombreArchivo)
+        ? infoSistemaActual.nombreArchivo.replace(/\s*-?\s*20\d{2}\b/g, '').trim()
+        : 'Control de Inventarios ESTi';
+    return `${base || 'Control de Inventarios ESTi'} ${anio}`;
+}
+
+function obtenerFraseConfirmacionCorte() {
+    const anio = (inputCorteAnio?.value || '').trim() || String(new Date().getFullYear() + 1);
+    return `CORTE ${anio}`;
+}
+
+function actualizarValidacionCorte() {
+    if (!btnEjecutarCorte) return;
+    const frase = obtenerFraseConfirmacionCorte();
+    if (spanFraseRequerida) spanFraseRequerida.textContent = frase;
+
+    const anioNum = parseInt(inputCorteAnio?.value || '', 10);
+    const anioValido = !isNaN(anioNum) && anioNum >= 2020 && anioNum <= 2100;
+    const nombreValido = Boolean((inputCorteNombre?.value || '').trim());
+    const confirmacionValida = (inputCorteConfirm?.value || '').trim().toUpperCase() === frase;
+
+    btnEjecutarCorte.disabled = corteEnProceso || !anioValido || !nombreValido || !confirmacionValida;
+}
+
+function mostrarErrorCorte(texto) {
+    if (!divCorteError) return;
+    if (!texto) {
+        divCorteError.textContent = '';
+        divCorteError.classList.add('hidden');
+        return;
+    }
+    divCorteError.textContent = texto;
+    divCorteError.classList.remove('hidden');
+}
+
+function renderizarInfoSistemaEnUI(info) {
+    const badgeAnio = document.getElementById('badgeAnioActivo');
+    const elArchivo = document.getElementById('corteArchivoActual');
+    const elLinks = document.getElementById('corteLinksActuales');
+    const linkSheet = document.getElementById('linkArchivoActualSheet');
+    const linkXlsx = document.getElementById('linkArchivoActualXlsx');
+    const elProd = document.getElementById('corteStatProductos');
+    const elSal = document.getElementById('corteStatSalidas');
+    const elEnt = document.getElementById('corteStatEntradas');
+    const elUltimo = document.getElementById('corteUltimoRegistro');
+    const elUltimoTxt = document.getElementById('corteUltimoTexto');
+    const linkUltimoXlsx = document.getElementById('linkUltimoRespaldoXlsx');
+
+    if (!info || !info.ok) {
+        const anioFallback = new Date().getFullYear();
+        if (badgeAnio) badgeAnio.textContent = String(anioFallback);
+        if (elArchivo) elArchivo.textContent = 'Hoja conectada (actualiza Apps Script para ver detalles)';
+        if (elLinks) elLinks.classList.add('hidden');
+        if (elProd) elProd.textContent = String(catalogoProductos.length);
+        if (elSal) elSal.textContent = '--';
+        if (elEnt) elEnt.textContent = '--';
+        if (divCorteAvisoBackend) divCorteAvisoBackend.classList.remove('hidden');
+        if (elUltimo) elUltimo.classList.add('hidden');
+
+        if (inputCorteAnio && !inputCorteAnio.value) {
+            inputCorteAnio.value = String(anioFallback + 1);
+        }
+        if (inputCorteNombre && !nombreArchivoEditadoManualmente) {
+            inputCorteNombre.value = sugerirNombreArchivoCorte(inputCorteAnio ? inputCorteAnio.value : anioFallback + 1);
+        }
+        actualizarValidacionCorte();
+        return;
+    }
+
+    if (divCorteAvisoBackend) divCorteAvisoBackend.classList.add('hidden');
+    if (badgeAnio) badgeAnio.textContent = String(info.anioActivo);
+    if (elArchivo) elArchivo.textContent = info.nombreArchivo || `Control de Inventarios ${info.anioActivo}`;
+    if (elLinks) elLinks.classList.remove('hidden');
+    if (linkSheet) linkSheet.href = info.url || '#';
+    if (linkXlsx) linkXlsx.href = info.xlsxUrl || '#';
+    if (elProd) elProd.textContent = String(info.totalProductos ?? catalogoProductos.length);
+    if (elSal) elSal.textContent = String(info.totalSalidas ?? 0);
+    if (elEnt) elEnt.textContent = String(info.totalEntradas ?? 0);
+
+    const siguienteAnio = info.siguienteAnioSugerido || (Number(info.anioActivo) + 1);
+    if (inputCorteAnio) inputCorteAnio.value = String(siguienteAnio);
+    if (inputCorteNombre && !nombreArchivoEditadoManualmente) {
+        inputCorteNombre.value = sugerirNombreArchivoCorte(siguienteAnio);
+    }
+
+    if (info.ultimoCorte && elUltimo && elUltimoTxt && linkUltimoXlsx) {
+        elUltimoTxt.textContent = `Último corte: ${info.ultimoCorte.fechaCorte} (${info.ultimoCorte.anioAnterior} → ${info.ultimoCorte.anioNuevo})`;
+        linkUltimoXlsx.href = info.ultimoCorte.respaldo?.xlsxUrl || '#';
+        elUltimo.classList.remove('hidden');
+    } else if (elUltimo) {
+        elUltimo.classList.add('hidden');
+    }
+
+    actualizarValidacionCorte();
+}
+
+function cargarInfoSistema(silencioso = false) {
+    if (!silencioso) {
+        const elArchivo = document.getElementById('corteArchivoActual');
+        if (elArchivo) elArchivo.textContent = 'Consultando Google Sheets...';
+    }
+
+    return fetch(`${scriptURL}?action=obtener_info_sistema`)
+        .then(res => res.json())
+        .then(data => {
+            // Si el Apps Script aún no tiene la acción, devuelve el arreglo del catálogo
+            if (Array.isArray(data) || !data || !data.ok) {
+                infoSistemaActual = null;
+                if (!silencioso) renderizarInfoSistemaEnUI(null);
+                return null;
+            }
+            infoSistemaActual = data;
+            renderizarInfoSistemaEnUI(data);
+            return data;
+        })
+        .catch(() => {
+            if (!silencioso) renderizarInfoSistemaEnUI(null);
+            return null;
+        });
+}
+
+function abrirModalCorteAnual() {
+    if (!modalCorteAnual || !modalCorteAnualCard) return;
+
+    nombreArchivoEditadoManualmente = false;
+    mostrarErrorCorte('');
+    if (seccionCorteForm) seccionCorteForm.classList.remove('hidden');
+    if (seccionCorteExito) seccionCorteExito.classList.add('hidden');
+    if (inputCorteConfirm) inputCorteConfirm.value = '';
+
+    modalCorteAnual.classList.remove('hidden');
+    modalCorteAnual.classList.add('flex');
+    void modalCorteAnual.offsetWidth;
+    modalCorteAnual.classList.remove('opacity-0');
+    modalCorteAnual.classList.add('opacity-100');
+    modalCorteAnualCard.classList.remove('scale-95');
+    modalCorteAnualCard.classList.add('scale-100');
+
+    cargarInfoSistema(false);
+    actualizarValidacionCorte();
+}
+
+function cerrarModalCorteAnual() {
+    if (corteEnProceso || !modalCorteAnual || !modalCorteAnualCard) return;
+    modalCorteAnual.classList.remove('opacity-100');
+    modalCorteAnual.classList.add('opacity-0');
+    modalCorteAnualCard.classList.remove('scale-100');
+    modalCorteAnualCard.classList.add('scale-95');
+    setTimeout(() => {
+        modalCorteAnual.classList.remove('flex');
+        modalCorteAnual.classList.add('hidden');
+    }, 250);
+}
+
+if (btnAbrirCorteAnual) btnAbrirCorteAnual.addEventListener('click', abrirModalCorteAnual);
+if (btnCerrarCorteX) btnCerrarCorteX.addEventListener('click', cerrarModalCorteAnual);
+if (btnCancelarCorte) btnCancelarCorte.addEventListener('click', cerrarModalCorteAnual);
+if (btnFinalizarCorte) btnFinalizarCorte.addEventListener('click', cerrarModalCorteAnual);
+
+if (modalCorteAnual) {
+    modalCorteAnual.addEventListener('click', e => {
+        if (e.target === modalCorteAnual) cerrarModalCorteAnual();
+    });
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modalCorteAnual && !modalCorteAnual.classList.contains('hidden')) {
+        cerrarModalCorteAnual();
+    }
+});
+
+if (inputCorteAnio) {
+    inputCorteAnio.addEventListener('input', () => {
+        const anio = inputCorteAnio.value.trim();
+        if (!nombreArchivoEditadoManualmente && /^\d{4}$/.test(anio) && inputCorteNombre) {
+            inputCorteNombre.value = sugerirNombreArchivoCorte(anio);
+        }
+        actualizarValidacionCorte();
+    });
+}
+
+if (inputCorteNombre) {
+    inputCorteNombre.addEventListener('input', () => {
+        nombreArchivoEditadoManualmente = true;
+        actualizarValidacionCorte();
+    });
+}
+
+if (inputCorteConfirm) {
+    inputCorteConfirm.addEventListener('input', actualizarValidacionCorte);
+}
+
+if (btnEjecutarCorte) {
+    btnEjecutarCorte.addEventListener('click', () => {
+        if (corteEnProceso) return;
+        mostrarErrorCorte('');
+
+        const anioNuevo = parseInt(inputCorteAnio?.value || '', 10);
+        const nombreArchivo = (inputCorteNombre?.value || '').trim();
+        const conservarSaldo = document.getElementById('corteConservarSaldo')?.checked ?? true;
+        const reiniciarEntradas = document.getElementById('corteReiniciarEntradas')?.checked ?? true;
+        const limpiarMovimientos = document.getElementById('corteLimpiarMovimientos')?.checked ?? true;
+        const copiarPermisos = document.getElementById('corteCopiarPermisos')?.checked ?? true;
+
+        if (isNaN(anioNuevo) || anioNuevo < 2020 || anioNuevo > 2100) {
+            mostrarErrorCorte('Ingresa un año válido (ej. 2027).');
+            return;
+        }
+        if (!nombreArchivo) {
+            mostrarErrorCorte('Ingresa un nombre para el nuevo archivo.');
+            return;
+        }
+
+        corteEnProceso = true;
+        const htmlOriginal = btnEjecutarCorte.innerHTML;
+        btnEjecutarCorte.disabled = true;
+        btnEjecutarCorte.textContent = 'Generando archivo nuevo...';
+        if (btnCancelarCorte) btnCancelarCorte.disabled = true;
+
+        const data = new FormData();
+        data.append('action', 'realizar_corte_anual');
+        data.append('anio_nuevo', String(anioNuevo));
+        data.append('nombre_archivo', nombreArchivo);
+        data.append('conservar_saldo_final', String(conservarSaldo));
+        data.append('reiniciar_entradas', String(reiniciarEntradas));
+        data.append('limpiar_movimientos', String(limpiarMovimientos));
+        data.append('copiar_permisos', String(copiarPermisos));
+
+        fetch(scriptURL, { method: 'POST', body: new URLSearchParams(data) })
+            .then(async res => {
+                const rawText = await res.text();
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}: ${rawText}`);
+                }
+                let parsed;
+                try {
+                    parsed = JSON.parse(rawText);
+                } catch {
+                    throw new Error(
+                        /acción no reconocida/i.test(rawText)
+                            ? 'Tu Google Apps Script todavía no tiene la función de Corte Anual. Pega el archivo google_apps_script.js actualizado y vuelve a implementar la Web App.'
+                            : (rawText || 'Respuesta inesperada del servidor.')
+                    );
+                }
+                if (!parsed.ok) {
+                    throw new Error(parsed.error || 'No se pudo completar el corte anual.');
+                }
+                return parsed;
+            })
+            .then(resultado => {
+                // Mostrar vista de éxito
+                const elMsg = document.getElementById('corteExitoMensaje');
+                const elResumen = document.getElementById('corteExitoResumen');
+                const linkNuevo = document.getElementById('linkNuevoArchivoSheet');
+                const linkRespXlsx = document.getElementById('linkRespaldoXlsx');
+                const linkRespSheet = document.getElementById('linkRespaldoSheet');
+                const badgeAnio = document.getElementById('badgeAnioActivo');
+
+                if (badgeAnio && resultado.anioNuevo) {
+                    badgeAnio.textContent = String(resultado.anioNuevo);
+                }
+                if (elMsg) {
+                    elMsg.textContent = resultado.mensaje || `Se creó el archivo para el año ${resultado.anioNuevo}.`;
+                }
+                if (elResumen && resultado.resumen) {
+                    const perm = resultado.resumen.permisosCopiados;
+                    const textoPermisos = perm
+                        ? `${(perm.editores || 0) + (perm.lectores || 0)} usuario(s)${perm.enlaceCompartido ? ' + enlace' : ''}`
+                        : 'Sin cambios';
+                    elResumen.innerHTML = `
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70">
+                            <span class="block text-[10px] text-slate-400 font-bold uppercase">Productos mantenidos</span>
+                            <span class="text-sm font-extrabold text-slate-800">${resultado.resumen.productosMantenidos}</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70">
+                            <span class="block text-[10px] text-slate-400 font-bold uppercase">Saldos traspasados</span>
+                            <span class="text-sm font-extrabold text-emerald-600">${resultado.resumen.productosSaldoActualizado}</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70">
+                            <span class="block text-[10px] text-slate-400 font-bold uppercase">Salidas archivadas</span>
+                            <span class="text-sm font-extrabold text-blue-600">${resultado.resumen.salidasArchivadas}</span>
+                        </div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200/70">
+                            <span class="block text-[10px] text-slate-400 font-bold uppercase">Entradas archivadas</span>
+                            <span class="text-sm font-extrabold text-indigo-600">${resultado.resumen.entradasArchivadas}</span>
+                        </div>
+                        <div class="col-span-2 bg-white p-2 rounded-lg border border-slate-200/70 flex items-center justify-between">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase">Permisos compartidos</span>
+                            <span class="text-xs font-extrabold text-amber-700">${textoPermisos}</span>
+                        </div>
+                    `;
+                }
+
+                if (linkNuevo && resultado.nuevoArchivo?.url) linkNuevo.href = resultado.nuevoArchivo.url;
+                if (linkRespXlsx && resultado.respaldo?.xlsxUrl) linkRespXlsx.href = resultado.respaldo.xlsxUrl;
+                if (linkRespSheet && resultado.respaldo?.url) linkRespSheet.href = resultado.respaldo.url;
+
+                if (seccionCorteForm) seccionCorteForm.classList.add('hidden');
+                if (seccionCorteExito) seccionCorteExito.classList.remove('hidden');
+
+                // Recargar toda la aplicación contra el nuevo archivo
+                cargarCatalogo();
+                cargarTiemposCompletos();
+                cargarInfoSistema(true);
+            })
+            .catch(error => {
+                mostrarErrorCorte(error.message || 'Ocurrió un error al realizar el corte anual.');
+            })
+            .finally(() => {
+                corteEnProceso = false;
+                btnEjecutarCorte.innerHTML = htmlOriginal;
+                if (btnCancelarCorte) btnCancelarCorte.disabled = false;
+                actualizarValidacionCorte();
+            });
     });
 }
